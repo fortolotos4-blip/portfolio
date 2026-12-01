@@ -1,26 +1,40 @@
-
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
 const photos = [
-  "/documentation/instalasi_windows_1.jpg",
-  "/documentation/instalasi_windows_2.jpg",
-  "/documentation/konfigurasi_jaringan.jpg",
+  {
+    src: "/documentation/instalasi_windows_1.jpg",
+    title: "Setup & Konfigurasi Perangkat Laptop",
+    caption:
+      "Penyiapan sistem operasi Windows serta konfigurasi dasar perangkat laptop agar siap digunakan.",
+  },
+  {
+    src: "/documentation/instalasi_windows_2.jpg",
+    title: "Instalasi Ulang Sistem Operasi Windows",
+    caption:
+      "Proses clean install Windows dan pembaruan komponen sistem untuk pemeliharaan perangkat.",
+  },
+  {
+    src: "/documentation/konfigurasi_jaringan.jpg",
+    title: "Diagnosa Driver & Uji Konektivitas Jaringan",
+    caption:
+      "Pemeriksaan status driver melalui Device Manager serta pengujian kecepatan dan kestabilan koneksi jaringan pada PC pengguna.",
+  },
 ];
 
 function Documentation() {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [selectedImage, setSelectedImage] = useState(null);
+  const [selectedPhoto, setSelectedPhoto] = useState(null);
   const [touchStart, setTouchStart] = useState(null);
+
+  const activePhoto = photos[currentIndex];
 
   const nextSlide = () => {
     setCurrentIndex((prev) => (prev + 1) % photos.length);
   };
 
   const prevSlide = () => {
-    setCurrentIndex((prev) =>
-      (prev - 1 + photos.length) % photos.length
-    );
+    setCurrentIndex((prev) => (prev - 1 + photos.length) % photos.length);
   };
 
   const handleTouchStart = (e) => {
@@ -41,35 +55,38 @@ function Documentation() {
     setTouchStart(null);
   };
 
-  const getPhotoIndex = (offset) => {
-    return (currentIndex + offset) % photos.length;
-  };
+  useEffect(() => {
+    if (!selectedPhoto) return;
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setSelectedPhoto(null);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedPhoto]);
 
   return (
     <section
-  id="documentation"
-  className="relative isolate overflow-hidden text-white py-24 px-6"
-  style={{
-    background: `
-      linear-gradient(
-        180deg,
-        #020617 0%,
-        #020617 25%,
-        #000000 100%
-      )
-    `,
-  }}
->
+      id="documentation"
+      className="relative isolate overflow-hidden text-white py-24 px-6"
+      style={{
+        background: `
+          linear-gradient(
+            180deg,
+            #020617 0%,
+            #020617 25%,
+            #000000 100%
+          )
+        `,
+      }}
+    >
       <div className="max-w-6xl mx-auto">
-
         {/* Heading */}
         <div className="text-center mb-14">
-          <h2 className="text-3xl md:text-4xl font-bold">
-            Dokumentasi
-          </h2>
+          <h2 className="text-3xl md:text-4xl font-bold">Dokumentasi</h2>
 
           <p className="mt-4 text-gray-400 max-w-2xl mx-auto">
-            Berikut aktivitas dan praktik di bidang IT Support.
+            Aktivitas dan praktik teknis di bidang IT Support, instalasi sistem operasi,
+            serta pengecekan perangkat dan jaringan.
           </p>
         </div>
 
@@ -80,20 +97,16 @@ function Documentation() {
           onTouchEnd={handleTouchEnd}
         >
           <div className="relative w-[220px] sm:w-[270px] h-[300px] sm:h-[350px]">
-
             {photos.map((photo, index) => {
               const offset =
                 (index - currentIndex + photos.length) % photos.length;
 
-              // Tampilkan maksimal 3 lapisan
               if (offset > 2) return null;
 
               return (
                 <div
-                  key={photo}
-                  className="absolute inset-0 rounded-2xl overflow-hidden
-                  border border-slate-600 bg-slate-800 shadow-2xl
-                  transition-all duration-500 ease-in-out"
+                  key={photo.src}
+                  className="absolute inset-0 rounded-2xl overflow-hidden border border-slate-600 bg-slate-800 shadow-2xl transition-all duration-500 ease-in-out"
                   style={{
                     zIndex: photos.length - offset,
                     transform: `
@@ -105,10 +118,10 @@ function Documentation() {
                   }}
                 >
                   <img
-                    src={photo}
-                    alt={`Dokumentasi ${index + 1}`}
+                    src={photo.src}
+                    alt={photo.title}
                     className="w-full h-full object-cover cursor-pointer"
-                    onClick={() => setSelectedImage(photo)}
+                    onClick={() => setSelectedPhoto(photo)}
                     onError={(e) => {
                       e.currentTarget.style.opacity = "0";
                     }}
@@ -116,17 +129,25 @@ function Documentation() {
                 </div>
               );
             })}
+          </div>
 
+          {/* Caption for active slide */}
+          <div className="mt-8 text-center max-w-md px-4 min-h-[68px]">
+            <h3 className="text-base sm:text-lg font-semibold text-blue-400">
+              {activePhoto.title}
+            </h3>
+            <p className="mt-1.5 text-sm text-gray-400 leading-relaxed">
+              {activePhoto.caption}
+            </p>
           </div>
 
           {/* Navigation */}
-          <div className="flex items-center gap-8 mt-10">
-
+          <div className="flex items-center gap-8 mt-6">
             <button
+              type="button"
               onClick={prevSlide}
               aria-label="Foto sebelumnya"
-              className="p-3 rounded-full border border-slate-700
-              hover:bg-blue-600 hover:border-blue-600 transition"
+              className="p-3 rounded-full border border-slate-700 hover:bg-blue-600 hover:border-blue-600 transition cursor-pointer"
             >
               <ChevronLeft size={24} />
             </button>
@@ -137,47 +158,55 @@ function Documentation() {
             </span>
 
             <button
+              type="button"
               onClick={nextSlide}
               aria-label="Foto berikutnya"
-              className="p-3 rounded-full border border-slate-700
-              hover:bg-blue-600 hover:border-blue-600 transition"
+              className="p-3 rounded-full border border-slate-700 hover:bg-blue-600 hover:border-blue-600 transition cursor-pointer"
             >
               <ChevronRight size={24} />
             </button>
-
           </div>
 
-          <p className="text-xs text-gray-500 mt-5">
-            Geser foto atau gunakan tombol navigasi
+          <p className="text-xs text-gray-500 mt-4">
+            Klik foto untuk memperbesar, atau geser / gunakan tombol navigasi
           </p>
         </div>
       </div>
 
-      {/* Image Preview */}
-      {selectedImage && (
+      {/* Image Preview Modal */}
+      {selectedPhoto && (
         <div
-          className="fixed inset-0 z-[100] bg-black/95
-          flex items-center justify-center p-5"
-          onClick={() => setSelectedImage(null)}
+          className="fixed inset-0 z-[100] bg-black/95 flex flex-col items-center justify-center p-5"
+          onClick={() => setSelectedPhoto(null)}
         >
           <button
-            onClick={() => setSelectedImage(null)}
+            type="button"
+            onClick={() => setSelectedPhoto(null)}
             aria-label="Tutup foto"
-            className="absolute top-6 right-6 text-white
-            hover:text-blue-400 transition"
+            className="absolute top-6 right-6 text-white hover:text-blue-400 transition cursor-pointer"
           >
             <X size={30} />
           </button>
 
           <img
-            src={selectedImage}
-            alt="Dokumentasi ukuran penuh"
-            className="max-w-full max-h-[85vh] object-contain rounded-lg"
+            src={selectedPhoto.src}
+            alt={selectedPhoto.title}
+            className="max-w-full max-h-[78vh] object-contain rounded-lg"
             onClick={(e) => e.stopPropagation()}
           />
+          <div
+            className="mt-4 text-center max-w-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <p className="text-base font-semibold text-white">
+              {selectedPhoto.title}
+            </p>
+            <p className="text-sm text-gray-400 mt-1">
+              {selectedPhoto.caption}
+            </p>
+          </div>
         </div>
       )}
-
     </section>
   );
 }
