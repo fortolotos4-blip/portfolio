@@ -17,7 +17,7 @@ const projects = [
     categories: ["all", "admin", "web"],
     desc: "Sistem pencatatan nomor seal, stok seal, master data (kontainer, seal, sopir), hak akses Admin & Penyelia, serta ekspor laporan distribusi operasional (PT Hartini Putra).",
     stack: ["PHP Native", "CSS", "JavaScript", "MySQL", "Ekspor Laporan"],
-    link: "https://tracking-container.infinityfreeapp.com/",
+    link: "https://mytrack.web.id",
     guide:
       "https://drive.google.com/file/d/1GO8XD26xZMNN-PD0Qg5i-HfuDtAQU2Bm/view?usp=sharing",
     github: "https://github.com/fortolotos4-blip/tracking_seal",
@@ -29,7 +29,7 @@ const projects = [
     categories: ["all", "admin", "web"],
     desc: "Dashboard rekapitulasi dan visualisasi kinerja sales berbasis Statistika Deskriptif lengkap dengan ekspor laporan PDF untuk mendukung pengambilan keputusan manajer (PT Chop Indo Sejahtera).",
     stack: ["Laravel", "PHP", "MySQL/PostgreSQL", "Statistika Deskriptif", "DomPDF"],
-    link: "https://visualisasi-kinerja-sales.onrender.com",
+    link: "https://kinerjasales.web.id",
     guide:
       "https://drive.google.com/file/d/1k-jGDkY9CSl51n3XAjo8MNUwHD1tTFlf/view?usp=sharing",
     github: "https://github.com/fortolotos4-blip/visualisasi-kinerja-sales",
@@ -53,7 +53,7 @@ const projects = [
     categories: ["all", "web"],
     desc: "Platform permainan multiplayer online berbasis web yang dilengkapi dengan pengelolaan materi Firman Tuhan.",
     stack: ["Laravel", "PHP", "Blade", "MySQL", "Docker"],
-    link: "https://youth-games.onrender.com",
+    link: "https://youth.web.id",
     guide:
       "https://drive.google.com/file/d/1prkYUYJxj5h2w5PjmkfEWg3yic1qBSYw/view?usp=drive_link",
     github: "https://github.com/fortolotos4-blip/Youth-Games",
